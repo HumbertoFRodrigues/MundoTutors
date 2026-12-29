@@ -1,0 +1,17 @@
+# Configuração e dados: nunca publicar
+/app/config.php
+/app/storage/*
+!/app/storage/.gitkeep
+/uploads/*
+!/uploads/.htaccess
+*.sql.gz
+*.zip
+*.log
+.env
+/antigo/
+# Editores e sistema
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+.DS_Store
