@@ -1,10 +1,11 @@
 Options -Indexes
 DirectoryIndex index.php
 AddDefaultCharset UTF-8
+# projeto antigo com .htaccess proprio: nunca abre pelo site
+RedirectMatch 403 "/PasteBin V1(/|$)"
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^(app|docs)(/|$) - [F,L]
-RewriteRule ^PasteBin - [F,L]
 RewriteRule ^(README|CHANGELOG|INSTALAR)\.md$ - [F,L]
 RewriteRule ^LICENSE$ - [F,L]
 RewriteRule (^|/)\.(?!well-known) - [F,L]
