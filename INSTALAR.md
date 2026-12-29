@@ -38,4 +38,5 @@ Faz uma cópia, substitui os ficheiros e mantém `app/config.php`, `app/storage/
 | Só a página inicial abre | Ativa o `mod_rewrite` e confirma o `.htaccess` |
 | "Faltam extensões do PHP" | Ativa-as em **Select PHP Version**, no cPanel |
 | "Essa base de dados já tem tabelas" | Usa uma base de dados vazia |
+| O Turnstile ou o reCAPTCHA não aparece e não consegues entrar | Junta `'captcha' => 'conta',` ao `app/config.php`, entra e corrige a chave do site |
 | Bloqueaste o teu próprio IP | Espera 30 minutos ou apaga a linha na tabela `blocked_ips` |

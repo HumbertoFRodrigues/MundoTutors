@@ -32,6 +32,7 @@ O passo a passo para cPanel e XAMPP está em [INSTALAR.md](INSTALAR.md).
 | `index.php` | Entrada única do site |
 | `app/core.php` | Funções base, anúncios, menus e miniaturas |
 | `app/seguranca.php` | Bloqueios, cabeçalhos, anti-robô e limpeza de HTML |
+| `app/captcha.php` | Verificação anti-robô da entrada |
 | `app/ficheiros.php` | Envio, compressão e lixeira |
 | `app/admin/` | Painel |
 | `app/views/` | Páginas do site |

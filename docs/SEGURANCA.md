@@ -3,6 +3,7 @@
 ## O que o sistema faz
 
 - **Entrada:** cinco palavras-passe erradas seguidas bloqueiam o IP durante 30 minutos. Se voltar a acontecer em 24 horas, o bloqueio passa a 24 horas.
+- **Verificação anti-robô:** a resposta certa fica só no servidor, serve uma vez e expira em 20 minutos. Vinte falhas em 15 minutos bloqueiam o IP. Em Definições → Entrada podes trocar a pergunta pelo Cloudflare Turnstile ou pelo Google reCAPTCHA.
 - **Sessão:** termina após uma hora sem uso ou 12 horas no total, e quando a palavra-passe muda.
 - **Palavras-passe:** guardadas com `password_hash`. O código de recuperação só serve uma vez.
 - **Formulários:** código CSRF no painel; campo armadilha e tempo mínimo nos formulários públicos.
