@@ -16,7 +16,7 @@
 <?php if($art):?><script type="application/ld+json"><?=json_encode(['@context'=>'https://schema.org','@type'=>'Article','headline'=>$p['title'],'image'=>$img,'datePublished'=>date('c',strtotime($p['published_at'])),'dateModified'=>date('c',strtotime($p['updated_at'])),'author'=>['@type'=>'Person','name'=>$p['author']],'publisher'=>['@type'=>'Organization','name'=>$nome,'logo'=>['@type'=>'ImageObject','url'=>abs_url('assets/logo.png')]],'mainEntityOfPage'=>$can],JSON_UNESCAPED_UNICODE|JSON_HEX_TAG)?></script><?php endif?>
 <?php if(cfg('ambiente')==='producao'&&($ca=adsense_id())):?><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<?=e($ca)?>" crossorigin="anonymous"></script><?php endif?>
 </head>
-<body>
+<body<?=set('animacoes')==='1'?' data-anima':''?> data-base="<?=e(url())?>">
 <a class="salta" href="#conteudo">Saltar para o conteúdo</a>
 <div class="topo"><div class="larga">
   <nav aria-label="Ligações úteis"><?php foreach(menu('menu_topo') as $m):?><a href="<?=e($m['url'])?>"><?=icon($m['icon']).e($m['nome'])?></a><?php endforeach?></nav>
@@ -43,7 +43,7 @@
   <ul><?php foreach(menu('menu_principal') as $m):?><li><a href="<?=e($m['url'])?>"><?=icon($m['icon']).e($m['nome'])?></a><?php if($m['sub']):?><ul><?php foreach($m['sub'] as $s):?><li><a href="<?=e($s['url'])?>"><?=e($s['nome'])?></a></li><?php endforeach?></ul><?php endif?></li><?php endforeach?></ul>
   <form class="news" method="post" action="<?=url('newsletter')?>"><strong>Subscrever para atualizações</strong><p>Recebe as últimas notícias do Mundo Tutors.</p><input type="email" name="email" required placeholder="O teu e-mail" aria-label="E-mail"><?=carimbo()?><label><input type="checkbox" required> Aceito a <a href="<?=url('politicas-de-privacidade/')?>">Política de Privacidade</a></label><button class="btn">Inscrever-se</button></form>
 </dialog>
-<dialog id="busca" class="busca"><button data-fecha aria-label="Fechar"><?=icon('xmark')?></button><form action="<?=url('pesquisa/')?>"><input type="search" name="s" required placeholder="Pesquisar…" aria-label="Pesquisar" autofocus><button class="btn">Pesquisar</button></form></dialog>
+<dialog id="busca" class="busca"><button data-fecha aria-label="Fechar"><?=icon('xmark')?></button><form action="<?=url('pesquisa/')?>"><input type="search" name="s" required placeholder="Pesquisar…" aria-label="Pesquisar" autocomplete="off" autofocus><button class="btn">Pesquisar</button></form><div class="sug" aria-live="polite"></div></dialog>
 <button class="cima" aria-label="Voltar ao topo" hidden><?=icon('arrow-up')?></button>
 <?php if(cfg('ambiente')==='producao'&&set('adblock_on')==='1'&&anuncios()):?><div class="adblock adsbox ad-banner" data-isca></div><div class="bloq" hidden role="status"><p><?=e(set('adblock_texto'))?></p><button class="btn">Entendi</button></div><?php endif?>
 <script src="<?=asset('app.js')?>" defer></script>

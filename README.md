@@ -5,6 +5,7 @@ Blog pessoal em PHP e MySQL, com painel próprio, sem WordPress, sem framework e
 ## O que faz
 
 - **Site:** artigos, páginas, categorias, etiquetas, pesquisa, loja em modo catálogo, comentários moderados, contacto e subscrição.
+- **Página inicial viva:** destaque rotativo, separadores por língua, filtros e "Carregar mais" sem mudar de página, pesquisa com sugestões e lista dos mais lidos. Respeita quem pede menos movimento no sistema.
 - **Painel:** editor de artigos, biblioteca de ficheiros, comentários, mensagens, anúncios, definições, lixeira e cópia da base de dados. Funciona no telemóvel e em tema claro ou escuro.
 - **Imagens mais leves:** cada imagem enviada é reduzida para 1600 px no máximo e convertida para WebP. Um ficheiro repetido não é guardado duas vezes.
 - **Anúncios sem estragos:** nove espaços com altura reservada, para o texto não saltar quando o anúncio carrega.
@@ -41,7 +42,7 @@ O passo a passo para cPanel e XAMPP está em [INSTALAR.md](INSTALAR.md).
 | `uploads/` | Ficheiros enviados (fora do repositório) |
 | `PasteBin V1/` | Projeto anterior e independente, guardado aqui |
 
-As colunas da página inicial usam os números das categorias do Mundo Tutors. Noutro site, ajusta-os em `app/views/home.php`.
+A página inicial configura-se em Definições → Página inicial. A única exceção é o bloco "Tutorial & Guias" da coluna lateral, que usa o número da categoria em `app/views/_cartao.php`.
 
 ## Licença e créditos
 

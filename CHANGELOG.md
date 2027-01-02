@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## v1.2.0 (02/01/2027): página inicial dinâmica
+
+- Destaque rotativo com pausa, setas e deslize no telemóvel, e faixa "A não perder".
+- Secção "Pelo mundo" com separadores por língua, no lugar de três colunas repetidas.
+- Artigos recentes com filtros e "Carregar mais" sem mudar de página.
+- Mais lidos dos últimos 30 dias; até haver 100 visitas, mostra as escolhas do dia.
+- Pesquisa com sugestões, menu fixo, barra de leitura nos artigos e animações discretas.
+- Tudo configurável em Definições → Página inicial.
+- Corrigido: uma miniatura podia ser enviada incompleta a quem abrisse o artigo enquanto ela era criada.
+- Corrigido: o endereço dos produtos no `sitemap.xml`.
+
 ## v1.1.0 (29/12/2026): entrada nova com verificação anti-robô
 
 - Página de entrada redesenhada, com ilustração própria e sem textos que revelem o que está por trás.

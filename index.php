@@ -23,10 +23,16 @@ if($r==='contacto/enviar'||$r==='newsletter'){ if(!$post) ir(url());
   ir($volta); }
 
 if($r==='') ver('home',['titulo'=>'','desc'=>set('descricao'),'canon'=>'']);
+// pedacos pedidos pelo app.js
+if($r==='_/mais'||$r==='_/acaso'||$r==='_/procura'){ header('Content-Type: application/json; charset=utf-8'); header('X-Robots-Tag: noindex'); require_once __DIR__.'/app/views/_cartao.php'; $s=fn($k)=>is_string($_GET[$k]??null)?mb_substr(trim($_GET[$k]),0,100):'';
+  if($r==='_/mais'){ [$ps,$m]=recentes($s('cat'),max(1,min(500,(int)$s('p')))); $j=['html'=>implode('',array_map('c_linha',$ps)),'mais'=>$m]; }
+  elseif($r==='_/acaso') $j=['html'=>implode('',array_map('c_simples',acaso()))];
+  else { $j=[]; if(mb_strlen($s('s'))>1){ $l='%'.addcslashes($s('s'),'%_\\').'%'; foreach(all('SELECT p.title,p.slug,p.image,c.name cat'.JUNTA."WHERE p.type='post' AND".publico().'AND (p.title LIKE ? OR p.content LIKE ?) ORDER BY p.title LIKE ? DESC,p.published_at DESC LIMIT 6',[$l,$l,$l]) as $p) $j[]=['t'=>$p['title'],'u'=>url($p['slug'].'/'),'i'=>$p['image']?thumb($p['image'],240):'','c'=>$p['cat']]; } }
+  echo json_encode($j,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE); exit; }
 if($r==='robots.txt'){ header('Content-Type: text/plain'); echo "User-agent: *\nDisallow: ".url('?s=')."\nSitemap: ".abs_url('sitemap.xml')."\n"; exit; }
 if($r==='ads.txt'){ header('Content-Type: text/plain'); echo set('ads_txt'),"\n"; exit; }
 if(in_array($r,['sitemap.xml','sitemap_index.xml'])){ header('Content-Type: application/xml; charset=utf-8'); echo '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-  echo '<url><loc>'.e(abs_url()).'</loc></url>'; foreach(all('SELECT slug,updated_at FROM posts p WHERE'.publico().'ORDER BY published_at DESC') as $p) echo '<url><loc>'.e(abs_url($p['slug'].'/')).'</loc><lastmod>'.date('Y-m-d',strtotime($p['updated_at'])).'</lastmod></url>';
+  echo '<url><loc>'.e(abs_url()).'</loc></url>'; foreach(all("SELECT IF(type='product',CONCAT('product/',slug),slug) slug,updated_at FROM posts p WHERE".publico().'ORDER BY published_at DESC') as $p) echo '<url><loc>'.e(abs_url($p['slug'].'/')).'</loc><lastmod>'.date('Y-m-d',strtotime($p['updated_at'])).'</lastmod></url>';
   foreach(all('SELECT slug FROM categories') as $c) echo '<url><loc>'.e(abs_url('category/'.$c['slug'].'/')).'</loc></url>'; echo '</urlset>'; exit; }
 if($r==='feed'){ header('Content-Type: application/rss+xml; charset=utf-8'); echo '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>'.e(set('nome')).'</title><link>'.e(abs_url()).'</link><description>'.e(set('slogan')).'</description>';
   foreach(artigos(['n'=>20]) as $p) echo '<item><title>'.e($p['title']).'</title><link>'.e(abs_url($p['slug'].'/')).'</link><guid>'.e(abs_url($p['slug'].'/')).'</guid><pubDate>'.date(DATE_RSS,strtotime($p['published_at'])).'</pubDate><description>'.e(resumo($p,45)).'</description></item>'; echo '</channel></rss>'; exit; }
